@@ -4,12 +4,14 @@ import { NavButton } from "../NavButton";
 import styles from "./NavContainer.module.css"
 import { useEffect, useState } from "react";
 import { usePermissions } from "../../hooks/usePermissions";
+import { useAuth } from "../../hooks/useAuth";
 
 export function NavContainer() {
     const [ isMobile, setIsMobile ] = useState(false)
     const [ isMenuOpen, setIsMenuOpen ] = useState(false)
 
     const { permissions, permissionsLoaded } = usePermissions()
+    const { user } = useAuth()
     
     // Media Query
     useEffect(() => {
@@ -78,8 +80,11 @@ export function NavContainer() {
                                 )} 
                                 {permissions.financial && (
                                     <NavButton key="financeiro" icon={<DollarSignIcon />} sectionName="financeiro" />
+                                )}
+                                {user?.role == "admin" && (
+                                    <NavButton key="permissoes" icon={<DollarSignIcon />} sectionName="permissoes" />
                                 )} 
-                                <NavButton key="permissoes" icon={<ShieldIcon />} sectionName="permissoes" />
+                                
                             </nav>
                             
                             <NavButton 
@@ -119,12 +124,15 @@ export function NavContainer() {
                         {permissions.financial && (
                             <NavButton key="financeiro" icon={<BanknoteIcon />} sectionName="financeiro" />
                         )} 
+                        {user?.role == "admin" && (
+                            <NavButton key="permissoes" icon={<ShieldIcon />} sectionName="permissoes" />
+                        )} 
                     </>
                 ) : (
                     <NavSkeleton />
                 )}
 
-                <NavButton key="permissoes" icon={<ShieldIcon />} sectionName="permissoes" />
+                
             </nav>
 
             <NavButton 
